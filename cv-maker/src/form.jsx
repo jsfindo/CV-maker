@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-export default function Form({ onSubmit }) {
-  const [formData, setFormData] = useState({
+export default function Form({ onSubmit , initialData}) {
+  const [formData, setFormData] = useState(initialData || {
     name: "", profession: "", uni: "", gradDate: "",
     degree: "", company: "", startDate: "", endDate: "",
     title: "", desc: ""

@@ -1,19 +1,37 @@
-
-
-export default function Cv({ data }) {
+export default function Cv({ data, onEdit }) {
   return (
-    <div>
-      <h1>{data.name}</h1>
-      <p>{data.profession}</p>
+    <div className="cv-wrapper">
+      <div className="cv">
+        <div className="cv-header">
+          <h1>{data.name}</h1>
+          <p className="profession">{data.profession}</p>
+        </div>
 
-      <h2>Education</h2>
-      <p>{data.degree}, {data.uni}</p>
-      <p>Graduated: {data.gradDate}</p>
+        <div className="cv-section">
+          <h2>Education</h2>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <strong>{data.degree}</strong>
+              <span>{data.gradDate}</span>
+            </div>
+            <p>{data.uni}</p>
+          </div>
+        </div>
 
-      <h2>Work Experience</h2>
-      <p><strong>{data.title}</strong> at {data.company}</p>
-      <p>{data.startDate} - {data.endDate}</p>
-      <p>{data.desc}</p>
+        <div className="cv-section">
+          <h2>Work Experience</h2>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <strong>{data.title}</strong>
+              <span>{data.startDate} – {data.endDate}</span>
+            </div>
+            <p className="company">{data.company}</p>
+            <p>{data.desc}</p>
+          </div>
+        </div>
+
+        <button className="edit-btn" onClick={onEdit}>Edit</button>
+      </div>
     </div>
   );
 }
